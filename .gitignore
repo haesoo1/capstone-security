@@ -1,0 +1,56 @@
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# SSH private keys and host-key material — never distribute
+vm_lab/ssh/
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# VM autoinstall config contains a password hash — do not distribute
+vm_lab/autoinstall/user-data
+
+# VM ISO (large, not source)
+vm_lab/iso/*.iso
+
+# Local SQLite databases (scan results, server hosts/usernames/key paths) — created at runtime
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3.*
+db/*.bak*
+
+# Environment / credential files
+.env
+.env.*
+*.env
+
+# Local AI assistant / editor settings
+.claude/
+.vscode/
+.idea/
+
+# Old pre-redesign template backup (kept locally for reference only)
+app_backup_pre_redesign_*/
+
+# CIS Benchmark original document and extracted text (CIS Terms of Use — not redistributed)
+CIS_*Benchmark*.pdf
+docs/cis_reference/
+
+# Personal planning documents (Word)
+*.docx
+~$*
+
+# Empty local output folder (not used by the code)
+reports/
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
