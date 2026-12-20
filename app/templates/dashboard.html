@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block title %}전체 대시보드{% endblock %}
+{% block page_header %}전체 대시보드{% endblock %}
+{% block page_sub %}등록된 서버 현황과 최근 진단 결과를 한눈에 확인합니다{% endblock %}
+{% block content %}
+{% import "_icons.html" as icons %}
+
+{% set total_servers = server_summaries|length %}
+{% set scored = server_summaries | selectattr('latest_scan') | list %}
+{% set avg_score = (scored | sum(attribute='latest_scan.score') / scored|length) if scored|length > 0 else none %}
+{% set web_scored = server_summaries | selectattr('latest_web_scan') | list %}
+{% set avg_web_score = (web_scored | sum(attribute='latest_web_scan.score') / web_scored|length) if web_scored|length > 0 else none %}
+{% set applicable_total = scored | sum(attribute='latest_scan.applicable_count') %}
+{% set safe_total = scored | sum(attribute='latest_scan.safe_count') %}
+{% set vuln_total = scored | sum(attribute='latest_scan.vuln_count') %}
+{% set review_total = scored | sum(attribute='latest_scan.review_count') %}
+{% set tj_all = safe_total + vuln_total + review_total %}
+{% set avg_coverage = (scored | sum(attribute='latest_scan.coverage') / scored|length) if scored|length > 0 else none %}
+
+<!-- Row 1: 핵심 KPI 4개 -->
+<div class="grid grid-4 kpi-row">
+  <div class="kpi-card dark">
+    <div class="kpi-icon icon-teal">{{ icons.icon('server', 20) }}</div>
+    <div class="kpi-label">등록 서버 수</div>
+    <div class="kpi-value">{{ total_servers }}<span class="unit">대</span></div>
+    <div class="kpi-sub">{{ scored|length }}대 진단 완료</div>
+  </div>
+  <div class="kpi-card light accent-left">
+    <div class="kpi-icon icon-green">{{ icons.icon('shield-check', 20) }}</div>
+    <div class="kpi-label">평균 보안 준수 점수</div>
+    <div class="kpi-value emph">{% if avg_score is not none %}{{ "%.1f"|format(avg_score) }}<span class="unit">점</span>{% else %}<span class="na">N/A</span>{% endif %}</div>
+    <div class="kpi-sub">서버 진단 25개 항목 기준</div>
+  </div>
+  <div class="kpi-card light accent-left">
+    <div class="kpi-icon icon-blue">{{ icons.icon('globe-lock', 20) }}</div>
+    <div class="kpi-label">평균 웹 보안 점수</div>
+    <div class="kpi-value emph">{% if avg_web_score is not none %}{{ "%.1f"|format(avg_web_score) }}<span class="unit">점</span>{% else %}<span class="na">N/A</span>{% endif %}</div>
+    <div class="kpi-sub">서버 점수와 합산하지 않는 별도 지표 · 웹 진단 이력이 있는 서버 {{ web_scored|length }}/{{ total_servers }}대 기준</div>
+  </div>
+  <div class="kpi-card light">
+    <div class="kpi-icon icon-amber">{{ icons.icon('clipboard-check', 20) }}</div>
+    <div class="kpi-label">평균 판정 커버리지</div>
+    <div class="kpi-value">{% if avg_coverage is not none %}{{ "%.1f"|format(avg_coverage) }}<span class="unit">%</span>{% else %}<span class="na">N/A</span>{% endif %}</div>
+    <div class="kpi-sub">적용대상 {{ applicable_total }}건 기준</div>
+  </div>
+</div>
+
+<!-- Row 2: 좌측 게이지(네이비) + 우측 점수 추이 그래프 -->
+<div class="grid grid-dash row-gap">
+  <div class="card card-dark span-4 gauge-feature">
+    <div class="card-title-row"><h3 style="color:#fff;">전체 평균 보안 점수</h3></div>
+    <div class="feature-gauge-body">
+      <div class="feature-gauge-wrap">
+        {% set pct = avg_score if avg_score is not none else 0 %}
+        {% set circ = 440 %}
+        {% set offset = circ - (circ * pct / 100) %}
+        <svg width="240" height="240" viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="70" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="18"></circle>
+          <circle cx="120" cy="120" r="70" fill="none" stroke="var(--accent)" stroke-width="18" stroke-linecap="round"
+                  stroke-dasharray="{{ circ }}" stroke-dashoffset="{{ offset }}"
+                  transform="rotate(-90 120 120)"></circle>
+        </svg>
+        <div class="feature-gauge-label">
+          <span class="num">{% if avg_score is not none %}{{ "%.1f"|format(avg_score) }}{% else %}-{% endif %}</span>
+          <span class="unit">/ 100점</span>
+        </div>
+      </div>
+      <div class="feature-gauge-foot">
+        <span>판정 커버리지 {% if avg_coverage is not none %}{{ "%.1f"|format(avg_coverage) }}%{% else %}N/A{% endif %}</span>
+        <span>집계 대상 {{ scored|length }}/{{ total_servers }}대 서버</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card span-8">
+    <div class="card-title-row"><h3>서버별 점수 변화 추이 (실측 진단 이력)</h3></div>
+    {% set any_trend = server_summaries | selectattr('score_trend') | list %}
+    {% set has_trend = (any_trend | map(attribute='score_trend') | map('length') | select('ge', 2) | list) | length > 0 %}
+    {% if has_trend %}
+    {% set plot_left, plot_right, plot_top, plot_bottom = 46, 600, 16, 188 %}
+    {% set plot_h = plot_bottom - plot_top %}
+    <svg class="trend-chart-big" viewBox="0 0 646 236" preserveAspectRatio="xMidYMid meet">
+      {% for gy, gv in [(plot_top, 100), (plot_top + plot_h*0.25, 75), (plot_top + plot_h*0.5, 50), (plot_top + plot_h*0.75, 25), (plot_bottom, 0)] %}
+      <line x1="{{ plot_left }}" y1="{{ gy }}" x2="{{ plot_right }}" y2="{{ gy }}" stroke="var(--border-light)" stroke-width="1"/>
+      <text x="{{ plot_left - 8 }}" y="{{ gy + 4 }}" font-size="11" fill="var(--text-on-light-muted)" text-anchor="end">{{ gv }}</text>
+      {% endfor %}
+      {% for s in server_summaries %}
+        {% set trend_scores = s.score_trend | map(attribute='score') | select('number') | list %}
+        {% if trend_scores|length >= 2 %}
+          {% set n = trend_scores|length %}
+          {% set step = (plot_right - plot_left) / (n - 1) %}
+          {% set color = 'var(--accent2)' if loop.index0 == 0 else 'var(--accent)' %}
+          <polyline fill="none" stroke="{{ color }}" stroke-width="3"
+            points="{% for v in trend_scores %}{{ plot_left + loop.index0 * step }},{{ plot_bottom - (v / 100 * plot_h) }}{% if not loop.last %} {% endif %}{% endfor %}" />
+          {% for sc in s.score_trend %}
+            {% if sc['score'] is not none %}
+            {% set v = sc['score'] %}
+            {% set cx = plot_left + loop.index0 * step %}
+            {% set cy = plot_bottom - (v / 100 * plot_h) %}
+            {% set label_anchor = 'start' if loop.index0 == 0 else ('end' if loop.last else 'middle') %}
+            <circle cx="{{ cx }}" cy="{{ cy }}" r="4.5" fill="{{ color }}" />
+            <text x="{{ cx }}" y="{{ cy - 10 }}" font-size="11" fill="{{ color }}" text-anchor="{{ label_anchor }}" font-weight="700">{{ "%.1f"|format(v) }}</text>
+            <text x="{{ cx }}" y="{{ plot_bottom + 18 }}" font-size="10" fill="var(--text-on-light-muted)" text-anchor="{{ label_anchor }}">{{ sc['executed_at'][5:16] }}</text>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </svg>
+    <div class="verdict-legend">
+      {% for s in server_summaries %}
+        {% if s.score_trend|length >= 2 %}
+        <span><span class="legend-dot" style="background:{{ 'var(--accent2)' if loop.index0 == 0 else 'var(--accent)' }};"></span>{{ s.server['name'] }} ({{ s.score_trend|length }}회 진단)</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="disclaimer-note" style="margin-top:10px;">X축: 진단 실행 순서별 시각(UTC, 월-일 시:분, 실제 시간 간격이 아닌 진단 순서 기준 등간격 배치) · Y축: 보안 준수 점수(0~100) · 점 위 숫자는 실제 측정 점수</div>
+    {% else %}
+    <div class="empty-state">진단 이력이 2회 이상 쌓인 서버가 없습니다. 같은 서버를 2회 이상 진단하면 추이 그래프가 표시됩니다.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Row 3: 판정 분포 도넛 차트 + 조치 전후 비교 -->
+<div class="grid grid-dash row-gap">
+  <div class="card span-5">
+    <div class="card-title-row"><h3>전체 판정 분포</h3></div>
+    {% if tj_all > 0 %}
+    {% set pass_pct = safe_total / tj_all * 100 %}
+    {% set fail_pct = vuln_total / tj_all * 100 %}
+    {% set review_pct = review_total / tj_all * 100 %}
+    {% set circ_d = 383 %}
+    <div class="donut-wrap">
+      <div class="donut-svg-box">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="61" fill="none" stroke="var(--border-light)" stroke-width="28"></circle>
+          <circle cx="110" cy="110" r="61" fill="none" stroke="var(--pass)" stroke-width="28"
+                  stroke-dasharray="{{ circ_d * pass_pct / 100 }} {{ circ_d }}" stroke-dashoffset="0"
+                  transform="rotate(-90 110 110)"></circle>
+          <circle cx="110" cy="110" r="61" fill="none" stroke="var(--fail)" stroke-width="28"
+                  stroke-dasharray="{{ circ_d * fail_pct / 100 }} {{ circ_d }}"
+                  stroke-dashoffset="{{ -1 * circ_d * pass_pct / 100 }}"
+                  transform="rotate(-90 110 110)"></circle>
+          <circle cx="110" cy="110" r="61" fill="none" stroke="var(--review)" stroke-width="28"
+                  stroke-dasharray="{{ circ_d * review_pct / 100 }} {{ circ_d }}"
+                  stroke-dashoffset="{{ -1 * circ_d * (pass_pct + fail_pct) / 100 }}"
+                  transform="rotate(-90 110 110)"></circle>
+        </svg>
+        <div class="donut-center">
+          <span class="num">{{ tj_all }}</span>
+          <span class="unit">전체 항목</span>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="donut-legend-row"><span class="dl-name"><span class="legend-dot pass"></span>안전(PASS)</span> <strong>{{ safe_total }}</strong><span class="dl-pct">{{ "%.0f"|format(pass_pct) }}%</span></div>
+        <div class="donut-legend-row"><span class="dl-name"><span class="legend-dot fail"></span>취약(FAIL)</span> <strong>{{ vuln_total }}</strong><span class="dl-pct">{{ "%.0f"|format(fail_pct) }}%</span></div>
+        <div class="donut-legend-row"><span class="dl-name"><span class="legend-dot review"></span>확인필요(REVIEW)</span> <strong>{{ review_total }}</strong><span class="dl-pct">{{ "%.0f"|format(review_pct) }}%</span></div>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-state">진단 결과가 없습니다.</div>
+    {% endif %}
+  </div>
+
+  <div class="card card-dark span-7">
+    <div class="card-title-row"><h3 style="color:#fff;">조치 전후 비교 (실측 이력 기반 자동 비교)</h3></div>
+    {% if auto_compare %}
+    <div class="compare-summary">
+      <div class="compare-col">
+        <div class="kpi-label">{{ auto_compare.server_name }} · 조치 전 (#{{ auto_compare.before_scan['id'] }})</div>
+        <div class="kpi-value">{% if auto_compare.before_scan['score'] is not none %}{{ "%.1f"|format(auto_compare.before_scan['score']) }}{% else %}N/A{% endif %}<span class="unit">점</span></div>
+        <div class="kpi-sub">커버리지 {% if auto_compare.before_scan['coverage'] is not none %}{{ "%.1f"|format(auto_compare.before_scan['coverage']) }}%{% else %}N/A{% endif %}</div>
+      </div>
+      <div class="compare-arrow">&#8594;</div>
+      <div class="compare-col">
+        <div class="kpi-label">조치 후 (#{{ auto_compare.after_scan['id'] }})</div>
+        <div class="kpi-value">{% if auto_compare.after_scan['score'] is not none %}{{ "%.1f"|format(auto_compare.after_scan['score']) }}{% else %}N/A{% endif %}<span class="unit">점</span></div>
+        <div class="kpi-sub">커버리지 {% if auto_compare.after_scan['coverage'] is not none %}{{ "%.1f"|format(auto_compare.after_scan['coverage']) }}%{% else %}N/A{% endif %}</div>
+      </div>
+      <div class="compare-col">
+        <div class="kpi-label">변화 요약</div>
+        <div style="font-size:1.1rem; font-weight:700;">
+          <span style="color:var(--accent);">개선 {{ auto_compare.summary.improved }}</span> ·
+          <span style="color:#f0a3a3;">퇴보 {{ auto_compare.summary.regressed }}</span>
+        </div>
+        <div class="kpi-sub">변화없음 {{ auto_compare.summary.unchanged }}건</div>
+      </div>
+    </div>
+    <a href="{{ url_for('main.compare', before=auto_compare.before_scan['id'], after=auto_compare.after_scan['id']) }}" class="btn btn-secondary" style="margin-top:14px;">항목별 비교 상세 보기 →</a>
+    <div class="disclaimer-note" style="margin-top:12px; background:rgba(255,255,255,0.06); border-color:var(--border-dark); color:var(--text-on-dark-muted);">
+      이 카드는 실측 이력이 가장 긴 서버의 <strong>최초 진단 ↔ 최신 진단</strong>을 자동으로 골라 비교한 것입니다(실험 시나리오 라벨과 무관).
+      보고서에 기록된 공식 B(취약)→C(조치) 비교 실험 결과(38.6점→90.2점, 커버리지 96.0%→88.0%)는
+      <a href="{{ url_for('main.compare') }}" style="color:var(--accent); text-decoration:underline;">조치 전후 비교 페이지</a>에서 별도로 확인하세요.
+    </div>
+    {% else %}
+    <div class="empty-state" style="color:var(--text-on-dark-muted);">같은 서버에 서버 진단이 2회 이상 있어야 조치 전후 비교가 표시됩니다.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Row 4: 서버별 보안 현황 + 최근 진단 이력 -->
+<div class="section-title">서버별 보안 현황</div>
+{% if not server_summaries %}
+<div class="card empty-state">
+  등록된 서버가 없습니다. <a href="{{ url_for('main.servers') }}">서버를 먼저 등록</a>하세요.
+</div>
+{% else %}
+<div class="grid grid-3">
+  {% for s in server_summaries %}
+  <div class="card gauge-host server-card">
+    <div>
+      <div class="server-name">{{ s.server['name'] }}</div>
+      <div class="server-host">{{ s.server['host'] }}</div>
+    </div>
+
+    {% if s.latest_scan %}
+    <div class="gauge-wrap">
+      {% set score = s.latest_scan['score'] %}
+      {% set pct = (score / 100 * 100) if score is not none else 0 %}
+      {% set circumference = 251.2 %}
+      {% set offset = circumference - (circumference * pct / 100) %}
+      {% set gauge_color = 'var(--pass)' if score is not none and score >= 70 else ('var(--review)' if score is not none and score >= 40 else 'var(--fail)') %}
+      <div class="gauge">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <circle class="gauge-track" cx="52" cy="52" r="40"></circle>
+          <circle class="gauge-value" cx="52" cy="52" r="40"
+                  stroke="{{ gauge_color }}"
+                  stroke-dasharray="{{ circumference }}"
+                  stroke-dashoffset="{{ offset }}"></circle>
+        </svg>
+        <div class="gauge-label">
+          <span class="num">{% if score is not none %}{{ "%.1f"|format(score) }}{% else %}-{% endif %}</span>
+          <span class="unit">준수 점수</span>
+        </div>
+      </div>
+      <div style="flex:1;">
+        <div class="sub-metric-label">판정 커버리지: {% if s.latest_scan['coverage'] is not none %}{{ "%.1f"|format(s.latest_scan['coverage']) }}%{% else %}N/A{% endif %}</div>
+        {% set total_judged = s.latest_scan['safe_count'] + s.latest_scan['vuln_count'] + s.latest_scan['review_count'] %}
+        {% if total_judged > 0 %}
+        <div class="verdict-bar">
+          <div class="seg-pass" style="width:{{ s.latest_scan['safe_count']/total_judged*100 }}%"></div>
+          <div class="seg-fail" style="width:{{ s.latest_scan['vuln_count']/total_judged*100 }}%"></div>
+          <div class="seg-review" style="width:{{ s.latest_scan['review_count']/total_judged*100 }}%"></div>
+        </div>
+        {% endif %}
+        <div class="verdict-legend">
+          <span><span class="legend-dot pass"></span>안전 {{ s.latest_scan['safe_count'] }}</span>
+          <span><span class="legend-dot fail"></span>취약 {{ s.latest_scan['vuln_count'] }}</span>
+          <span><span class="legend-dot review"></span>확인필요 {{ s.latest_scan['review_count'] }}</span>
+        </div>
+      </div>
+    </div>
+    <a href="{{ url_for('main.scan_detail', scan_id=s.latest_scan['id']) }}" class="btn btn-secondary" style="text-align:center; text-decoration:none;">서버 진단 상세 보기 →</a>
+    {% else %}
+    <div class="na" style="padding: 12px 0;">서버 진단 이력 없음</div>
+    {% endif %}
+
+    <hr>
+    <div class="sub-metric-label">웹 보안 점수 (별도 지표, 서버 점수와 합산하지 않음)</div>
+    {% if s.latest_web_scan %}
+      <div class="kpi-value" style="font-size:1.5rem;">
+        {% if s.latest_web_scan['score'] is not none %}{{ "%.1f"|format(s.latest_web_scan['score']) }}<span class="unit">점</span>{% else %}<span class="na">N/A</span>{% endif %}
+      </div>
+      <a href="{{ url_for('main.scan_detail', scan_id=s.latest_web_scan['id']) }}">상세 보기 →</a>
+    {% else %}
+      <div class="na">웹 진단 이력 없음</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="section-title">최근 진단 이력</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>시각(UTC)</th><th>종류</th><th>서버 ID</th><th>점수</th><th>커버리지</th><th>실데이터</th><th></th></tr></thead>
+  <tbody>
+  {% for scan in recent_scans %}
+  <tr>
+    <td>{{ scan['executed_at'] }}</td>
+    <td>{{ scan['scan_type'] }}</td>
+    <td>{{ scan['server_id'] }}</td>
+    <td>{% if scan['score'] is not none %}{{ "%.1f"|format(scan['score']) }}{% else %}N/A{% endif %}</td>
+    <td>{% if scan['coverage'] is not none %}{{ "%.1f"|format(scan['coverage']) }}%{% else %}N/A{% endif %}</td>
+    <td>{{ '실제' if scan['is_real_target'] else '가상' }}</td>
+    <td><a href="{{ url_for('main.scan_detail', scan_id=scan['id']) }}">보기</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="na">진단 이력이 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

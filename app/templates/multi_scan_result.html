@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}전체 서버 순차 진단 결과{% endblock %}
+{% block page_header %}전체 서버 순차 진단 결과{% endblock %}
+{% block page_sub %}등록된 서버를 하나씩 순차 접속하여 진단한 결과입니다{% endblock %}
+{% block content %}
+<div class="disclaimer-note">서버를 한 번에 하나씩(동시 실행 아님) 접속해 진단했습니다. 한 서버의 연결 실패가 다른 서버 진단을 막지 않습니다.</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>서버</th><th>결과</th><th>점수</th><th>소요시간</th><th>비고</th></tr></thead>
+  <tbody>
+  {% for o in outcomes %}
+  <tr>
+    <td>{{ o.server_name }}</td>
+    <td><span class="badge {{ 'badge-PASS' if o.ok else 'badge-FAIL' }}">{{ '성공' if o.ok else '실패' }}</span></td>
+    <td>
+      {% if o.ok and o.score and o.score.score is not none %}{{ "%.1f"|format(o.score.score) }}점
+      {% elif o.ok %}N/A
+      {% else %}-{% endif %}
+    </td>
+    <td>{{ o.duration_ms }}ms</td>
+    <td>
+      {% if o.ok %}<a href="{{ url_for('main.scan_detail', scan_id=o.scan_id) }}">상세 보기</a>
+      {% else %}{{ o.error }}{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p style="margin-top:16px;"><a href="{{ url_for('main.servers') }}">← 서버 목록으로</a></p>
+{% endblock %}

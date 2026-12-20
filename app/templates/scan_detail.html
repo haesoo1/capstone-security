@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}진단 상세 결과{% endblock %}
+{% block page_header %}진단 상세 결과{% endblock %}
+{% block page_sub %}{{ server['name'] if server else '알 수 없음' }} · {{ scan['scan_type'] }} 진단{% endblock %}
+{% block content %}
+
+<div class="grid grid-4">
+  <div class="kpi-card dark">
+    <div class="kpi-label">준수 점수</div>
+    <div class="kpi-value">{% if scan['score'] is not none %}{{ "%.1f"|format(scan['score']) }}<span class="unit">점</span>{% else %}<span class="na">N/A</span>{% endif %}</div>
+  </div>
+  <div class="kpi-card light">
+    <div class="kpi-label">판정 커버리지</div>
+    <div class="kpi-value">{% if scan['coverage'] is not none %}{{ "%.1f"|format(scan['coverage']) }}<span class="unit">%</span>{% else %}<span class="na">N/A</span>{% endif %}</div>
+  </div>
+  <div class="kpi-card light">
+    <div class="kpi-label">소요 시간</div>
+    <div class="kpi-value">{{ scan['duration_ms'] }}<span class="unit">ms</span></div>
+  </div>
+  <div class="kpi-card dark">
+    <div class="kpi-label">판정 분포</div>
+    {% set tj = scan['safe_count'] + scan['vuln_count'] + scan['review_count'] %}
+    {% if tj > 0 %}
+    <div class="verdict-bar">
+      <div class="seg-pass" style="width:{{ scan['safe_count']/tj*100 }}%"></div>
+      <div class="seg-fail" style="width:{{ scan['vuln_count']/tj*100 }}%"></div>
+      <div class="seg-review" style="width:{{ scan['review_count']/tj*100 }}%"></div>
+    </div>
+    {% endif %}
+    <div class="verdict-legend">
+      <span><span class="legend-dot pass"></span>{{ scan['safe_count'] }}</span>
+      <span><span class="legend-dot fail"></span>{{ scan['vuln_count'] }}</span>
+      <span><span class="legend-dot review"></span>{{ scan['review_count'] }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer-note">
+  진단 시각: {{ scan['executed_at'] }} ·
+  {{ '실제 서버 데이터' if scan['is_real_target'] else '가상/테스트 데이터' }} ·
+  적용대상 {{ scan['applicable_count'] }}건
+</div>
+
+<div class="filter-bar">
+  <a href="{{ url_for('main.scan_detail', scan_id=scan['id']) }}" class="{{ 'active' if not risk_filter }}">전체</a>
+  <a href="{{ url_for('main.scan_detail', scan_id=scan['id'], risk='상') }}" class="{{ 'active' if risk_filter=='상' }}">위험도 상</a>
+  <a href="{{ url_for('main.scan_detail', scan_id=scan['id'], risk='중') }}" class="{{ 'active' if risk_filter=='중' }}">위험도 중</a>
+  <a href="{{ url_for('main.scan_detail', scan_id=scan['id'], risk='하') }}" class="{{ 'active' if risk_filter=='하' }}">위험도 하</a>
+  <span class="spacer"></span>
+  <a href="{{ url_for('main.report', scan_id=scan['id']) }}">보고서 보기 →</a>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>ID</th><th>영역</th><th>제목</th><th>위험도</th><th>판정</th><th>현재값</th><th>기대값</th><th>사유/조치</th></tr></thead>
+  <tbody>
+  {% for e in results %}
+  <tr>
+    <td style="font-family:Consolas,monospace; font-size:0.82rem;">{{ e.result['item_id'] }}</td>
+    <td>{{ e.item.get('category','-') }}</td>
+    <td>{{ e.item.get('title_ko', e.result['item_id']) }}</td>
+    <td class="risk-{{ e.item.get('risk','') }}">{{ e.item.get('risk','-') }}</td>
+    <td><span class="badge badge-{{ e.result['verdict'] }}">{{ e.result['verdict'] }}{% if e.result['review_reason'] %} ({{ e.result['review_reason'] }}){% endif %}</span></td>
+    <td style="max-width:220px; word-break:break-word;">{{ e.result['current_value'] }}</td>
+    <td style="max-width:200px; word-break:break-word;">{{ e.result['expected_value'] }}</td>
+    <td style="max-width:260px; word-break:break-word;">
+      {{ e.result['reason_text'] }}
+      {% if e.result['verdict'] == 'FAIL' and e.item.get('remediation_ko') %}
+        <div style="color:var(--muted); margin-top:4px;">조치: {{ e.item['remediation_ko'] }}</div>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

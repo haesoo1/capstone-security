@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}진단 이력{% endblock %}
+{% block page_header %}진단 이력{% endblock %}
+{% block page_sub %}모든 서버·웹 진단 실행 기록{% endblock %}
+{% block content %}
+<div class="filter-bar">
+  <label>서버
+    <select id="filter-server">
+      <option value="">전체</option>
+      {% for sid, s in servers_by_id.items() %}
+      <option value="{{ s['name'] }}">{{ s['name'] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>종류
+    <select id="filter-type">
+      <option value="">전체</option>
+      <option value="서버 진단">서버 진단</option>
+      <option value="웹 진단">웹 진단</option>
+    </select>
+  </label>
+</div>
+<div class="table-wrap">
+<table id="history-table">
+  <thead><tr><th>시각(UTC)</th><th>서버</th><th>종류</th><th>점수</th><th>커버리지</th><th>실데이터</th><th></th></tr></thead>
+  <tbody>
+  {% for scan in scans %}
+  {% set server_name = servers_by_id[scan['server_id']]['name'] if scan['server_id'] in servers_by_id else scan['server_id'] %}
+  {% set type_label = '웹 진단' if scan['scan_type'] == 'web' else '서버 진단' %}
+  <tr data-server="{{ server_name }}" data-type="{{ type_label }}">
+    <td>{{ scan['executed_at'] }}</td>
+    <td>{{ server_name }}</td>
+    <td>{{ type_label }}</td>
+    <td>{% if scan['score'] is not none %}{{ "%.1f"|format(scan['score']) }}{% else %}N/A{% endif %}</td>
+    <td>{% if scan['coverage'] is not none %}{{ "%.1f"|format(scan['coverage']) }}%{% else %}N/A{% endif %}</td>
+    <td>{{ '실제' if scan['is_real_target'] else '가상' }}</td>
+    <td><a href="{{ url_for('main.scan_detail', scan_id=scan['id']) }}" class="link-action">상세</a> · <a href="{{ url_for('main.report', scan_id=scan['id']) }}" class="link-action">보고서</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="na">진단 이력이 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<script>
+(function() {
+  var serverSel = document.getElementById('filter-server');
+  var typeSel = document.getElementById('filter-type');
+  var rows = document.querySelectorAll('#history-table tbody tr[data-server]');
+  function applyFilter() {
+    var sv = serverSel.value, tv = typeSel.value;
+    rows.forEach(function(r) {
+      var show = (!sv || r.getAttribute('data-server') === sv) && (!tv || r.getAttribute('data-type') === tv);
+      r.style.display = show ? '' : 'none';
+    });
+  }
+  serverSel.addEventListener('change', applyFilter);
+  typeSel.addEventListener('change', applyFilter);
+})();
+</script>
+{% endblock %}

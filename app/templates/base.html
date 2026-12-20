@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CIS 보안 진단 대시보드{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
+</head>
+<body>
+{% import "_icons.html" as icons %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CIS</div>
+      <div>
+        <div class="brand-text">서버 보안 관제</div>
+        <div class="brand-sub">CIS Benchmark 자동 진단</div>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">개요</div>
+      <nav class="main-nav">
+        <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if request.endpoint=='main.dashboard' }}"><span class="nav-ico">{{ icons.icon('layout-dashboard', 17) }}</span>전체 대시보드</a>
+        <a href="{{ url_for('main.history') }}" class="{{ 'active' if request.endpoint=='main.history' }}"><span class="nav-ico">{{ icons.icon('history', 17) }}</span>진단 이력</a>
+      </nav>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">진단</div>
+      <nav class="main-nav">
+        <a href="{{ url_for('main.servers') }}" class="{{ 'active' if request.endpoint=='main.servers' }}"><span class="nav-ico">{{ icons.icon('server', 17) }}</span>서버 등록/진단</a>
+        <a href="{{ url_for('main.compare') }}" class="{{ 'active' if request.endpoint in ['main.compare'] }}"><span class="nav-ico">{{ icons.icon('arrow-left-right', 17) }}</span>조치 전후 비교</a>
+      </nav>
+    </div>
+  </aside>
+  <div class="main-col">
+    <header class="topbar">
+      <div>
+        <h1>{% block page_header %}CIS Benchmark 서버 보안 진단{% endblock %}</h1>
+        <div class="topbar-meta">{% block page_sub %}자동 진단 · 스코어링 도구{% endblock %}</div>
+      </div>
+    </header>
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-area">
+          {% for category, msg in messages %}
+            <div class="flash flash-{{ category }}">{{ msg }}</div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      이 점수는 CIS 공식 인증 점수나 실제 침해 확률이 아니라 본 프로젝트가 정의한 가중 준수 지표입니다.
+    </footer>
+  </div>
+</div>
+</body>
+</html>
