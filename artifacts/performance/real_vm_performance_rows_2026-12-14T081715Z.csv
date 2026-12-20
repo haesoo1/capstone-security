@@ -1,0 +1,4 @@
+﻿scan_id,server_id,scan_type,executed_at,duration_ms,score,coverage,safe_count,vuln_count,review_count,applicable_count,is_real_target
+1,1,server,2026-12-14 08:16:50,3577,40.4,80.0,9,11,5,25,1
+2,1,server,2026-12-14 08:17:08,3483,40.4,80.0,9,11,5,25,1
+3,1,server,2026-12-14 08:17:11,3188,40.4,80.0,9,11,5,25,1

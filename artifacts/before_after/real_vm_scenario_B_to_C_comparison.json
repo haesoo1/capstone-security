@@ -1,0 +1,191 @@
+{
+  "before_scan_id": 4,
+  "after_scan_id": 8,
+  "before_score": 38.6,
+  "before_coverage": 96.0,
+  "after_score": 90.2,
+  "after_coverage": 88.0,
+  "summary": {
+    "total": 25,
+    "improved": 12,
+    "regressed": 0,
+    "unchanged": 13
+  },
+  "item_changes": [
+    {
+      "item_id": "SRV-ACC-01",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-ACC-02",
+      "before": "FAIL",
+      "after": "REVIEW",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-ACC-03",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-ACC-04",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-ACC-05",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-FILE-01",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-FILE-02",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-FILE-03",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-FILE-04",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-LOG-01",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-LOG-02",
+      "before": "FAIL",
+      "after": "FAIL",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-LOG-03",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-LOG-04",
+      "before": "REVIEW",
+      "after": "REVIEW",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-NET-01",
+      "before": "FAIL",
+      "after": "REVIEW",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-NET-02",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-NET-03",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-NET-04",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SSH-01",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SSH-02",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SSH-03",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SSH-04",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SSH-05",
+      "before": "FAIL",
+      "after": "PASS",
+      "improved": true,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SVC-01",
+      "before": "FAIL",
+      "after": "FAIL",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SVC-02",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    },
+    {
+      "item_id": "SRV-SVC-03",
+      "before": "PASS",
+      "after": "PASS",
+      "improved": false,
+      "regressed": false
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "path": "/etc/at.allow",
+    "exists": false,
+    "sha256": null,
+    "mode": null,
+    "owner": null,
+    "group": null
+  },
+  {
+    "path": "/etc/at.deny",
+    "exists": true,
+    "sha256": null,
+    "mode": "0640",
+    "owner": "root",
+    "group": "daemon"
+  },
+  {
+    "path": "/etc/audit/auditd.conf",
+    "exists": false,
+    "sha256": null,
+    "mode": null,
+    "owner": null,
+    "group": null
+  },
+  {
+    "path": "/etc/cron.allow",
+    "exists": false,
+    "sha256": null,
+    "mode": null,
+    "owner": null,
+    "group": null
+  },
+  {
+    "path": "/etc/cron.deny",
+    "exists": false,
+    "sha256": null,
+    "mode": null,
+    "owner": null,
+    "group": null
+  },
+  {
+    "path": "/etc/crontab",
+    "exists": true,
+    "sha256": "c5c9241274bee45e7e60d8b247a15bd5f69bf821b813215194156fd60fc4afc9",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/default/ufw",
+    "exists": true,
+    "sha256": "07db07bb07e5ac1388707b7c59dabfbce8ad06d5001236248fbf3f93b79c2ed7",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/login.defs",
+    "exists": true,
+    "sha256": "131c3a2b46cbfda7c42595383693754a35c233d9a5430c3f100d358e6b2f86fb",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/logrotate.conf",
+    "exists": true,
+    "sha256": "1bf612580a42945925f0c743e7003e6d01dd6890cacf28f0e881ed961d57afcf",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/logrotate.d/rsyslog",
+    "exists": true,
+    "sha256": "99dcc4c00458f87859af852be1b65fc0eb6a633911d80e1cdb0ffd287ee64e30",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/pam.d/common-auth",
+    "exists": true,
+    "sha256": "628197de9e50b6be37421b04a67f07924f515e0b0f4c06aed9fea953d20ed6e6",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/pam.d/common-password",
+    "exists": true,
+    "sha256": "ede17d3b24602a774a51fde44a5afd536f73eb3da65f948926ab7952b474d3b0",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/passwd",
+    "exists": true,
+    "sha256": "fd39eceb19b4874e5acf0d33ebfec61bd4b34c0ba21a2ba04b3cf014ec19b133",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/rsyslog.conf",
+    "exists": true,
+    "sha256": "8533c0f97f104dc24bff092e1d1c157b50865cdf6446474d2dd68c1b392ab5a0",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/rsyslog.d/21-cloudinit.conf",
+    "exists": true,
+    "sha256": "98a31a4c66e573885df151fefceb38273000a4126618c8733a39ae2a9a9a0cdf",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/rsyslog.d/50-default.conf",
+    "exists": true,
+    "sha256": "41c17b77c5b3bc4b2c18dd495d0078268091d67d11ce2cc694b1bc83ca3bae80",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/rsyslog.d/20-ufw.conf",
+    "exists": true,
+    "sha256": "db982af1717d73a2d7eeaf013571808958dd0fe15619f0c9c4da98bda1ece2f5",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/security/faillock.conf",
+    "exists": true,
+    "sha256": "5c8c902912f0bb59f86b86517f2127ea0c57c5d05b17c4aa62f5bc06c7043c78",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/security/pwquality.conf",
+    "exists": false,
+    "sha256": null,
+    "mode": null,
+    "owner": null,
+    "group": null
+  },
+  {
+    "path": "/etc/shadow",
+    "exists": true,
+    "sha256": null,
+    "mode": "0640",
+    "owner": "root",
+    "group": "shadow"
+  },
+  {
+    "path": "/etc/ssh/sshd_config",
+    "exists": true,
+    "sha256": "180b7aff7eaf3d3223972dfdaef748f1e0c269b5b244628d711f2f981224f3cb",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/ssh/sshd_config.d/50-cloud-init.conf",
+    "exists": true,
+    "sha256": null,
+    "mode": "0600",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.conf",
+    "exists": true,
+    "sha256": "aed7fbb8b36d19fab12df5dc1b648ece72486c98e00a5dc1d9d6c79f266cd285",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-zeropage.conf",
+    "exists": true,
+    "sha256": "5c745f62d086d9b9cf2ec23e4164f510cdba206c7aa6f11d2256f3f9be64c950",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-link-restrictions.conf",
+    "exists": true,
+    "sha256": "f1f27a1fdfe9e61df7aa1d2f4cf39f9688218f3a98d59e5f70b65feb12070fc4",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-kernel-hardening.conf",
+    "exists": true,
+    "sha256": "508eae8c55ae528e93e468d58277cc9dc014ea2c4044f11352f1c908487cd738",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-network-security.conf",
+    "exists": true,
+    "sha256": "258805ec72eada3c24a923de1c5bd8ed0fd11fe21f3673628ec78f221c31e934",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-magic-sysrq.conf",
+    "exists": true,
+    "sha256": "f9107778c619246fb2a5a7e2a05c9419951752238ede04c771173832dd296128",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-console-messages.conf",
+    "exists": true,
+    "sha256": "14524a83a266454d517b7cdbfb2141dbc4b884570543da5f65e3f08da0b814c0",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-ptrace.conf",
+    "exists": true,
+    "sha256": "4add0d9ecbcc91e4018ed08e8dc66c69d4d9d142f9e31461178dcd7da0fd73c2",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/sysctl.d/10-ipv6-privacy.conf",
+    "exists": true,
+    "sha256": "e07c86211944a534c6418fe0eb5896926e09a13b56162d8cb642866f37e83b04",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/etc/ufw/ufw.conf",
+    "exists": true,
+    "sha256": "1c75b26d27f47cb59a4383a0b07b479d4b3493d34c4eed165b1e1860fe5ccf39",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/var/log/ubuntu-advantage.log",
+    "exists": true,
+    "sha256": null,
+    "mode": "0600",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/var/log/faillog",
+    "exists": true,
+    "sha256": "701265683fc380914463351668998469030304bb2f3596d50aec9a1263251905",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/var/log/dmesg",
+    "exists": true,
+    "sha256": "7ff5374ad4fadea88c1895f792eb1a69fe5f2bcfef232d7ca9745f25ddcadb42",
+    "mode": "0644",
+    "owner": "root",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/syslog",
+    "exists": true,
+    "sha256": "7978684de696c0d95f19a38f5e4ff92b80d20d4d0884ae2aa80acf65e227aa08",
+    "mode": "0640",
+    "owner": "syslog",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/wtmp",
+    "exists": true,
+    "sha256": "85bad7d366eea74bc1c9efb7065769c3d28e67b151a2041774246a3de408820f",
+    "mode": "0664",
+    "owner": "root",
+    "group": "utmp"
+  },
+  {
+    "path": "/var/log/dmesg.1.gz",
+    "exists": true,
+    "sha256": "2390ea70a9127485d1c6012b49071f09ca852b57a9ec033aa382de5c18317b88",
+    "mode": "0644",
+    "owner": "root",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/alternatives.log",
+    "exists": true,
+    "sha256": "03c5aac01242439a80739ef567a16399777681dfd57ed74811db3703f9850fbc",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/var/log/btmp",
+    "exists": true,
+    "sha256": null,
+    "mode": "0660",
+    "owner": "root",
+    "group": "utmp"
+  },
+  {
+    "path": "/var/log/lastlog",
+    "exists": true,
+    "sha256": "145899c21efe9187a984881cf3f0930df50d0a16da4e5a45bad540351effafda",
+    "mode": "0664",
+    "owner": "root",
+    "group": "utmp"
+  },
+  {
+    "path": "/var/log/dmesg.0",
+    "exists": true,
+    "sha256": "26f0795c9af043a8fd0f32c6b2f3cd230b484d6e4a5b19349b2d5adad867a677",
+    "mode": "0644",
+    "owner": "root",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/kern.log",
+    "exists": true,
+    "sha256": "c92e73e953455cbc531a107fa610bf2094b0e26c356bbe3a398ee1ce1fd7ce35",
+    "mode": "0640",
+    "owner": "syslog",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/cloud-init.log",
+    "exists": true,
+    "sha256": "f0c7fed8dd90fb115b64c82998ed1fd0c469238b3cff63298f9b897b97d3bd40",
+    "mode": "0640",
+    "owner": "syslog",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/cloud-init-output.log",
+    "exists": true,
+    "sha256": "c502c867d235d7ddef86e5daa6bf7a9d06572b42596fde4345966f0ec00e23cf",
+    "mode": "0640",
+    "owner": "root",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/auth.log",
+    "exists": true,
+    "sha256": "c1069b4c20e14f55ae356b4c32ead4bdd45a830a5fc7fbfef1af28067f18fb97",
+    "mode": "0640",
+    "owner": "syslog",
+    "group": "adm"
+  },
+  {
+    "path": "/var/log/bootstrap.log",
+    "exists": true,
+    "sha256": "39c96267b322e5b244dedbbe036cdeaf5ca3439c885262d1f8a36607d9593d84",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/var/log/dpkg.log",
+    "exists": true,
+    "sha256": "d24d2dc079bc77fe4941443f7f58a843d0c6d5887b7cd21f9bb6b464a0184cdc",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  },
+  {
+    "path": "/var/log/ubuntu-advantage-timer.log",
+    "exists": true,
+    "sha256": "5cf14b8cb3a32b7c601cb49a2951c3984aaee73f38a7ca87d42cb8cb1755c825",
+    "mode": "0644",
+    "owner": "root",
+    "group": "root"
+  }
+]

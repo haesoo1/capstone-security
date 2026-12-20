@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-12-14T081715Z",
+  "note": "duration_ms는 실제로 scan_server/scan_web/scan_servers_sequentially 실행 시 측정된 값만 집계한다. 이 스크립트가 숫자를 추정/생성하지 않는다.",
+  "real_vm_scans": {
+    "count": 3,
+    "mean_ms": 3416,
+    "min_ms": 3188,
+    "max_ms": 3577,
+    "median_ms": 3483,
+    "by_scan_type": {
+      "server": {
+        "count": 3,
+        "mean_ms": 3416,
+        "min_ms": 3188,
+        "max_ms": 3577,
+        "median_ms": 3483
+      }
+    }
+  },
+  "mock_or_unverified_scans": {
+    "count": 0
+  },
+  "raw_row_count": 3
+}
